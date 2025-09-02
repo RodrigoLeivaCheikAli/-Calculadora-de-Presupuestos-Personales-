@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Presupuesto Mensual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+   
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen py-8">
+    <div class="container mx-auto px-4">
+        <div class="bg-white rounded-3xl shadow-2xl w-full max-w-2xl mx-auto overflow-hidden">
+            <!-- Header -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6">
+                <h1 class="text-3xl font-bold text-white text-center">
+                    💰 Calculadora de Presupuesto Mensual
+                </h1>
+                <p class="text-blue-100 text-center mt-2">Gestiona tus finanzas de forma inteligente</p>
+            </div>
+            
+            <!-- Formulario -->
+            <div class="p-6">
+                <form id="presupuesto-form" class="space-y-6">
+                    <!-- Ingresos -->
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            💵 Ingresos Mensuales:
+                        </label>
+                        <input 
+                            type="number" 
+                            id="ingresos" 
+                            min="0" 
+                            step="0.01"
+                            required 
+                            class="w-full border-2 border-gray-300 rounded-lg p-3 focus:border-blue-500 focus:outline-none transition-colors"
+                            placeholder="Ej: 1500.00"
+                        >
+                        <span id="ingresos-error" class="text-red-500 text-sm hidden mt-1"></span>
+                    </div>
+                    
+                    <!-- Gastos -->
+                    <div>
+                        <div class="flex justify-between items-center mb-3">
+                            <label class="block text-gray-700 font-semibold">
+                                📊 Gastos:
+                            </label>
+                            <button 
+                                type="button" 
+                                onclick="agregarGasto()" 
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center gap-2"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                                </svg>
+                                Agregar Gasto
+                            </button>
+                        </div>
+                        <div id="lista-gastos" class="space-y-2">
+                            <!-- Los gastos se agregarán aquí dinámicamente -->
+                        </div>
+                        <div id="total-gastos-preview" class="mt-3 p-3 bg-gray-50 rounded-lg hidden">
+                            <span class="text-gray-600">Total gastos: </span>
+                            <span class="font-bold text-lg">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div>
+                        <label class="block text-gray-700 font-semibold mb-2">
+                            ✉️ Email para enviar resumen:
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            required 
+                            class="w-full border-2 border-gray-300 rounded-lg p-3 focus:border-blue-500 focus:outline-none transition-colors"
+                            placeholder="tu@email.com"
+                        >
+                        <span id="email-error" class="text-red-500 text-sm hidden mt-1"></span>
+                    </div>
+                    
+                    <!-- Botones de acción -->
+                    <div class="flex gap-3">
+                        <button 
+                            type="submit" 
+                            class="flex-1 bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white py-3 rounded-lg font-semibold transition-all transform hover:scale-[1.02]"
+                        >
+                            Calcular Presupuesto
+                        </button>
+                        <button 
+                            type="button"
+                            onclick="limpiarFormulario()"
+                            class="px-6 bg-gray-200 hover:bg-gray-300 text-gray-700 py-3 rounded-lg font-semibold transition-colors"
+                        >
+                            Limpiar
+                        </button>
+                    </div>
+                </form>
+                
+                <!-- Resultado -->
+                <div id="resultado-container" class="hidden mt-6">
+                    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200">
+                        <h2 class="text-xl font-bold text-gray-800 mb-4">📈 Resumen de tu Presupuesto</h2>
+                        <div id="resultado" class="space-y-3"></div>
+                        <div id="grafico-container" class="mt-4">
+                            <canvas id="grafico-gastos" width="400" height="200"></canvas>
+                        </div>
+                        <button 
+                            onclick="exportarPDF()"
+                            class="mt-4 bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors"
+                        >
+                            📄 Exportar como PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<script src="index.js"></script>
+</body>
+</html>
